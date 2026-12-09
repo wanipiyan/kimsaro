@@ -1,0 +1,13 @@
+name = "kimsaro"
+main = "worker.js"
+compatibility_date = "2026-12-09"
+workers_dev = true
+[assets]
+directory = "./public"
+[[d1_databases]]
+binding = "DB"
+database_name = "kimsaro-db"
+database_id = "8a0d761a-f9f9-4331-9900-397136083505"
+[[kv_namespaces]]
+binding = "PHOTOS"
+id = "bf3c4f4843b141389f0b19e7c393520e"

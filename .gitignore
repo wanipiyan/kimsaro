@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.sqlite3
+*.db
+*.pem
+*.key

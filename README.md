@@ -1,0 +1,16 @@
+# 金三燒肉 V8 — Cloudflare 免費部署候選版
+保留 V7.1 前台模板、預設菜單及圖片。D1 儲存文字，KV 儲存替換照片，初始照片為靜態資產。只使用 Workers Free、D1 Free、KV Free。若介面要求付款、信用卡、升級，請停止。免費額度不足時服務可能失敗。
+
+## 首次部署（Windows）
+1. 安裝 Node.js LTS（https://nodejs.org/），解壓縮本資料夾，在網址列輸入 cmd。
+2. 執行 `npm install`，然後 `npx wrangler login`，由帳號持有人完成授權。
+3. 確認 Cloudflare 控制台為免費方案，建立 workers.dev 子網域。若已建立同名 Worker，先確認可覆蓋，不要覆蓋其他網站。
+4. 執行 `npx wrangler d1 create kimsaro-db` 和 `npx wrangler kv namespace create PHOTOS`。如果已建立，使用控制台既有資源 ID，勿重複建立。
+5. 編輯 wrangler.toml，將 REPLACE_WITH_D1_ID 和 REPLACE_WITH_KV_ID 換成各自的 ID。執行 `npx wrangler d1 execute kimsaro-db --remote --file=schema.sql`。
+6. 執行 `npx wrangler deploy`。此時前台已發布，後台尚未開放登入。
+7. 執行 `npx wrangler secret put ADMIN_PASSWORD`，輸入至少 12 字元的獨立強密碼。執行 `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` 產生隨機密鑰，並用 `npx wrangler secret put SESSION_SECRET` 設定。不要貼到聊天或 GitHub，不要把秘密寫入 wrangler.toml。更換 SESSION_SECRET 會使既有登入失效。
+8. 使用部署輸出的 HTTPS 網址開啟官網，在網址尾加 /admin 登入。驗收照片、手機版、菜單、訂位連結、價格更新、重新整理後保存及登出。
+9. 可將此目錄的原始碼上傳至 GitHub 私人儲存庫（不含 node_modules、秘密、.wrangler）。GitHub 非部署必要條件。勿啟用自動付費資源。
+
+## 測試與限制
+`npm test` 需要 Node.js 22+。測試使用本機 SQLite 模擬 D1、Map 模擬 KV，不代表 Cloudflare 真實服務驗收。KV 跨地區傳播可能延遲；舊照片保留以避免傳播期破圖，長期需備份及清理。登出清除瀏覽器 cookie，已外洩的簽名 session 在有效期內仍可能使用，換 SESSION_SECRET 可全部撤銷。登入限制全站每十分鐘 30 次，可能遭惡意阻斷；正式營運可再加 Cloudflare Access 或其他免費防護。無多人權限、無自動備份、未做完整滲透測試。初始資料來自 V7.1 ZIP，而非使用者電腦中可能另有更新的 SQLite。上線前請核對價格、門市資料和照片。資料庫更新不應覆蓋部署預設資料；定期手動備份 D1 及 KV。部署後請再次確認帳號維持免費方案。

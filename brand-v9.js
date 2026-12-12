@@ -31,7 +31,7 @@ h3 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); }
 .brand img { width: 46px; height: auto; }
 .brand span { font: 700 1.22rem var(--serif); letter-spacing: .13em; white-space: nowrap; }
 .brand small { display: block; font: 600 .57rem system-ui; letter-spacing: .18em; margin-top: .2rem; }
-.site-nav { display: flex; justify-content: center; gap: clamp(.75rem, 3vw, 2.5rem); }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.75rem, 3vw, 2.5rem); }
 .site-nav a { display: grid; place-items: center; min-height: 44px; white-space: nowrap; font-size: .9rem; }
 .site-nav a:hover { text-decoration: underline; text-underline-offset: .4em; }
 .btn {
@@ -62,6 +62,12 @@ section { width: min(100%, 85rem); margin-inline: auto; padding: clamp(3rem, 8vw
 .experience figure:last-child { margin-top: 3rem; }
 figcaption { color: var(--muted); font-size: .8rem; margin-top: .6rem; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red); text-decoration: underline; text-underline-offset: .35em; }
+.news-card { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--cream); border-top: 3px solid var(--red); overflow-wrap: anywhere; }
+.news-card:has(.news-poster) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3rem); align-items:start; }
+.news-poster { width:100%; height:auto; }
+.news-copy { min-width:0; }
+@media(max-width:700px){.news-card:has(.news-poster){grid-template-columns:1fr}}
+.news-card p { margin-bottom: 0; }
 .menu { background: var(--cream); border-block: 1px solid var(--line); }
 .menu-nav { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.4rem; }
 .menu-nav a { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--line); padding-inline: .85rem; font-size: .88rem; }
@@ -92,8 +98,8 @@ footer { background: var(--ink); color: #e1d1bd; text-align: center; padding: 2r
   body { padding-bottom: calc(3.9rem + env(safe-area-inset-bottom)); }
   .site-header { grid-template-columns: 1fr; gap: 0; padding-block: .45rem 0; }
   .brand img { width: 37px; }
-  .site-nav { justify-content: space-between; gap: .2rem; }
-  .site-nav a { font-size: .81rem; }
+  .site-nav { justify-content: space-between; gap: .15rem; }
+  .site-nav a { font-size: clamp(.7rem, 3vw, .81rem); }
   .nav-book { display: none; }
   .hero { min-height: clamp(31rem, 76svh, 43rem); }
   .hero-copy { padding-bottom: 2.25rem; }

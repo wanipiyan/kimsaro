@@ -17,6 +17,7 @@ export default `<!DOCTYPE html>
 </span>
 </a>
 <nav class="site-nav" aria-label="主要導覽">
+<a href="#news">最新消息</a>
 <a href="#sets">經典套餐</a>
 <a href="#plates">自由選肉</a>
 <a href="#sides">單點料理</a>

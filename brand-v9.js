@@ -62,10 +62,21 @@ section { width: min(100%, 85rem); margin-inline: auto; padding: clamp(3rem, 8vw
 .experience figure:last-child { margin-top: 3rem; }
 figcaption { color: var(--muted); font-size: .8rem; margin-top: .6rem; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red); text-decoration: underline; text-underline-offset: .35em; }
-.news-card { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--cream); border-top: 3px solid var(--red); overflow-wrap: anywhere; }
+.news-card { margin:0; flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--cream); border-top: 3px solid var(--red); overflow-wrap: anywhere; }
 .news-card:has(.news-poster) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3rem); align-items:start; }
 .news-poster { width:100%; height:auto; }
 .news-copy { min-width:0; }
+.news-track { display:flex; gap:1.5rem; overflow-x:auto; scroll-snap-type:x mandatory; align-items:flex-start; margin-top:1.5rem; overscroll-behavior-x:contain; }
+.news-track:focus-visible { outline:2px solid var(--red); outline-offset:4px; }
+.news-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+.news-controls[hidden] { display:none; }
+.news-controls button { min-height:44px; min-width:44px; cursor:pointer; background:var(--cream); color:var(--red); border:1px solid var(--line); font:inherit; }
+.news-controls button:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+.news-dots { display:flex; flex-wrap:wrap; }
+.news-dots button { border:0; background:transparent; display:grid; place-items:center; }
+.news-dots span { width:10px; height:10px; border:1px solid var(--red); border-radius:50%; }
+.news-dots button[aria-pressed=true] span { background:var(--red); }
+.news-count { font-size:.85rem; color:var(--muted); }
 @media(max-width:700px){.news-card:has(.news-poster){grid-template-columns:1fr}}
 .news-card p { margin-bottom: 0; }
 .menu { background: var(--cream); border-block: 1px solid var(--line); }

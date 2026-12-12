@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --experimental-sqlite test.mjs && node --experimental-sqlite test-carousel.mjs",
+    "test": "node --experimental-sqlite test.mjs && node --experimental-sqlite test-carousel.mjs && node --experimental-sqlite test-news.mjs",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {

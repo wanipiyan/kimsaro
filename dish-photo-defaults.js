@@ -36,5 +36,6 @@ export default {
   "紋甲花枝": "/photos/dishes/cuttlefish.jpg",
   "滷牛筋": "/photos/dishes/braised-beef-tendon.jpg",
   "澳洲 M9 和牛雪花胸腹": "/photos/dishes/m9-wagyu-brisket.webp",
-  "極上 Choice 板腱牛": "/photos/dishes/choice-flat-iron.webp"
+  "極上 Choice 板腱牛": "/photos/dishes/choice-flat-iron.webp",
+  "日式味噌蛋花湯": "/photos/dishes/miso-egg-soup.webp"
 };

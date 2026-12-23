@@ -132,6 +132,10 @@ export default `<!DOCTYPE html>
 <h3>@@sides2_name@@</h3>@@sides2_rows@@</article>
 <article class="menu-group">
 <h3>@@sides3_name@@</h3>@@sides3_rows@@</article>
+<article class="menu-group">
+<h3>@@sides4_name@@</h3>@@sides4_rows@@</article>
+<article class="menu-group">
+<h3>@@sides5_name@@</h3>@@sides5_rows@@</article>
 </div>
 <p class="note">@@rules@@</p>
 </section>

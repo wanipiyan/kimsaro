@@ -12,7 +12,7 @@ const env={DB,PHOTOS,ADMIN_PASSWORD:'test-only-password',SESSION_SECRET:'test-on
 const request=(path,body,cookie,orig=origin)=>worker.fetch(new Request(origin+path,{method:body?'POST':'GET',headers:{...(body?{Origin:orig}:{}),...(cookie?{Cookie:cookie}:{})},body}),env);
 const names=dishGroups(defaults).flatMap(g=>g.names);
 assert.equal(names.length,39);
-assert.equal(dishName(defaults,'梅酒海鮮燒'),'梅酒海鮮燒');
+assert.equal(dishName(defaults,'日式味噌蛋花湯'),'日式味噌蛋花湯');
 const configured=Object.entries(defaultDishPhotos);for(const [name,path] of configured){assert.ok(names.includes(name));assert.equal(photoFor(defaults,name),path);assert.ok(fs.existsSync('public'+path));}
 assert.match(dishName(defaults,'白飯'),/white-rice\.jpg/);
 assert.equal(dishName({...defaults,dishPhotos:{'白飯':'javascript:alert(1)'}},'白飯'),'白飯');

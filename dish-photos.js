@@ -15,7 +15,7 @@ export function photoFor(d,name){
 }
 export function dishName(d,name){
   const label=String(name),key=label.trim(),photo=photoFor(d,key);
-  return photo?'<button type="button" class="dish-photo-trigger" data-dish-photo="'+esc(photo)+'" data-dish-name="'+esc(key)+'" aria-label="'+esc(key+'，預覽照片')+'" aria-controls="dish-photo-preview" aria-expanded="false">'+esc(label)+'</button>':esc(label);
+  return photo?'<a href="'+esc(photo)+'" role="button" class="dish-photo-trigger" data-dish-photo="'+esc(photo)+'" data-dish-name="'+esc(key)+'" aria-label="'+esc(key+'，預覽照片')+'" aria-controls="dish-photo-preview" aria-expanded="false">'+esc(label)+'</a>':esc(label);
 }
 export function dishPhotoEditor(d,csrf,rev){
   const groups=dishGroups(d), names=[...new Set(groups.flatMap(g=>g.names))], ready=names.filter(n=>photoFor(d,n)).length;
@@ -41,4 +41,4 @@ export async function readDishPhoto(f,d){
   photos[name]='/media/'+id;
   return {photos,upload:{id,bytes,type:v.type}};
 }
-export const previewMarkup='<aside class="dish-photo-preview" id="dish-photo-preview" hidden aria-label="菜色照片預覽"><button type="button" class="dish-photo-close" aria-label="關閉照片">×</button><img alt=""><p class="dish-photo-caption"></p><p class="dish-photo-error" hidden>照片暫時無法顯示</p></aside><script src="/dish-preview.js" defer></script>';
+export const previewMarkup='<div class="dish-photo-backdrop" id="dish-photo-backdrop" hidden></div><aside class="dish-photo-preview" id="dish-photo-preview" hidden aria-label="菜色照片預覽"><button type="button" class="dish-photo-close" aria-label="關閉照片">×</button><img alt=""><p class="dish-photo-caption"></p><p class="dish-photo-error" hidden>照片暫時無法顯示</p></aside><script src="/dish-preview-v2.js" defer></script>';

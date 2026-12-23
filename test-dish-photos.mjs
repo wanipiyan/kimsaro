@@ -30,9 +30,9 @@ assert.equal((await request('/dish-photo',form('不存在',0),cookie)).status,40
 assert.equal((await request('/dish-photo',form('白飯',0),cookie,'https://evil.example')).status,403);
 assert.equal((await request('/dish-photo',form('白飯',0),cookie)).status,303);
 let html=await (await request('/')).text();
-assert.match(html,/data-dish-name="白飯"[^>]*>白飯<\/button>/);
-assert.match(html,/dish-preview\.js/);
-assert.match(html,/dish-preview\.css/);
+assert.match(html,/data-dish-name="白飯"[^>]*>白飯<\/a>/);
+assert.match(html,/dish-preview-v2\.js/);
+assert.match(html,/dish-preview-v2\.css/);
 const media=html.match(/data-dish-photo="(\/media\/[^"]+)" data-dish-name="白飯"/)[1];assert.equal((await request(media)).status,200);
 assert.equal((await request('/dish-photo',form('日本 A5 和牛沙朗',0),cookie)).status,409);
 assert.equal((await request('/dish-photo',form('日本 A5 和牛沙朗',1),cookie)).status,303);

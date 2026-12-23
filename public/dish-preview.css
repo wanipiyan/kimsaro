@@ -1,0 +1,9 @@
+.dish-photo-trigger{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:#ae8a50;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.dish-photo-trigger:focus-visible{outline:2px solid #ac7541;outline-offset:3px;border-radius:3px}
+.dish-photo-trigger:hover{color:#a33f2d}
+.dish-photo-preview{position:fixed;z-index:1500;width:min(330px,calc(100vw - 24px));box-sizing:border-box;padding:10px;border:1px solid #d1b078;border-radius:12px;background:#24201d;color:#f9efe1;box-shadow:0 12px 36px #0005;max-height:calc(100dvh - 24px);overflow:auto;margin:0}
+.dish-photo-preview[hidden],.dish-photo-preview [hidden]{display:none!important}
+.dish-photo-preview img{display:block;width:100%;height:min(235px,45dvh);object-fit:contain;background:#181411;border-radius:6px}
+.dish-photo-caption,.dish-photo-error{margin:8px 4px 2px;font-size:15px;line-height:1.45;color:#f9efe1}
+.dish-photo-close{position:absolute;right:14px;top:14px;width:34px;height:34px;border:0;border-radius:50%;background:#181411db;color:#fff;font:24px/1 system-ui;cursor:pointer;z-index:1}
+@media(hover:none){.dish-photo-trigger{min-height:30px;cursor:pointer}}

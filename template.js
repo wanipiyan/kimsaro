@@ -7,6 +7,7 @@ export default `<!DOCTYPE html>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>金三燒肉｜台中敦富店</title>
 <style>${styles}</style>
+<link rel="stylesheet" href="/dish-preview.css">
 </head>
 <body>
 <a class="skip" href="#home">跳至主要內容</a>

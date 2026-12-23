@@ -3,6 +3,7 @@ import {DatabaseSync} from 'node:sqlite';
 import fs from 'node:fs';
 import worker,{render} from './worker.js';
 import defaults from './defaults.js';
+import defaultDishPhotos from './dish-photo-defaults.js';
 import {dishGroups,dishName,photoFor} from './dish-photos.js';
 const sqlite=new DatabaseSync(':memory:');sqlite.exec(fs.readFileSync('schema.sql','utf8'));
 const DB={prepare(sql){let args=[];return{bind(...a){args=a;return this},async first(){return sqlite.prepare(sql).get(...args)},async run(){return {meta:sqlite.prepare(sql).run(...args)}}}}};
@@ -11,7 +12,9 @@ const env={DB,PHOTOS,ADMIN_PASSWORD:'test-only-password',SESSION_SECRET:'test-on
 const request=(path,body,cookie,orig=origin)=>worker.fetch(new Request(origin+path,{method:body?'POST':'GET',headers:{...(body?{Origin:orig}:{}),...(cookie?{Cookie:cookie}:{})},body}),env);
 const names=dishGroups(defaults).flatMap(g=>g.names);
 assert.equal(names.length,39);
-assert.equal(dishName(defaults,'白飯'),'白飯');
+assert.equal(dishName(defaults,'梅酒海鮮燒'),'梅酒海鮮燒');
+const configured=Object.entries(defaultDishPhotos);for(const [name,path] of configured){assert.ok(names.includes(name));assert.equal(photoFor(defaults,name),path);assert.ok(fs.existsSync('public'+path));}
+assert.match(dishName(defaults,'白飯'),/white-rice\.jpg/);
 assert.equal(dishName({...defaults,dishPhotos:{'白飯':'javascript:alert(1)'}},'白飯'),'白飯');
 assert.equal((await request('/admin/dish-photos')).status,303);
 assert.equal((await request('/dish-photo',new URLSearchParams())).status,403);
@@ -19,7 +22,7 @@ const r=await request('/login',new URLSearchParams({password:env.ADMIN_PASSWORD}
 const cookie=r.headers.get('set-cookie').split(';')[0];
 const admin=await (await request('/admin/dish-photos',null,cookie)).text();
 const csrf=admin.match(/name="csrf" value="([^"]+)"/)[1];
-assert.match(admin,/已設定 0 \/ 39 道照片/);
+assert.ok(admin.includes('已設定 '+configured.length+' / 39 道照片'));
 assert.match(admin,/金脆韓式海鮮煎餅/);
 assert.match(admin,/日本 A5 和牛沙朗/);
 const form=(dish,rev,action='save',withPhoto=true)=>{const f=new FormData();f.set('dish',dish);f.set('rev',String(rev));f.set('csrf',csrf);f.set('action',action);if(withPhoto)f.set('photo',new Blob([Uint8Array.of(255,216,255,217)],{type:'image/jpeg'}),'test.jpeg');return f;};
@@ -30,7 +33,7 @@ let html=await (await request('/')).text();
 assert.match(html,/data-dish-name="白飯"[^>]*>白飯<\/button>/);
 assert.match(html,/dish-preview\.js/);
 assert.match(html,/dish-preview\.css/);
-const media=html.match(/data-dish-photo="([^"]+)"/)[1];assert.equal((await request(media)).status,200);
+const media=html.match(/data-dish-photo="(\/media\/[^"]+)" data-dish-name="白飯"/)[1];assert.equal((await request(media)).status,200);
 assert.equal((await request('/dish-photo',form('日本 A5 和牛沙朗',0),cookie)).status,409);
 assert.equal((await request('/dish-photo',form('日本 A5 和牛沙朗',1),cookie)).status,303);
 html=await (await request('/')).text();assert.match(html,/data-dish-name="日本 A5 和牛沙朗"/);
@@ -39,5 +42,5 @@ html=await (await request('/')).text();assert.doesNotMatch(html,/data-dish-name=
 assert.match(html,/梅酒海鮮燒/);assert.match(html,/booking\.menushop\.tw/);
 const saved=JSON.parse(sqlite.prepare('SELECT data FROM content WHERE id=1').get().data);
 assert.equal(saved.sides0_rows,defaults.sides0_rows);assert.equal(saved.dishPhotos['白飯'],null);
-assert.match(await (await request('/admin/dish-photos',null,cookie)).text(),/已設定 1 \/ 39 道照片/);
+assert.ok((await (await request('/admin/dish-photos',null,cookie)).text()).includes('已設定 '+(configured.length-1)+' / 39 道照片'));
 console.log('PASS dish photo authentication, upload, missing names, stale revision, removal, render, existing menu preservation');

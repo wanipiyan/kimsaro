@@ -1,1 +1,20 @@
-export default {};
+export default {
+  "招牌熟成橫隔膜": "/photos/dishes/aged-skirt-steak.webp",
+  "招牌蔥鹽薄切牛舌": "/photos/dishes/thin-beef-tongue.webp",
+  "美國 CAB 頂級嫩肩小排": "/photos/dishes/cab-short-rib.webp",
+  "日本 F1 和牛板腱": "/photos/dishes/f1-wagyu-flat-iron.webp",
+  "日本 A5 和牛沙朗": "/photos/dishes/a5-wagyu-sirloin.webp",
+  "柚子胡椒墨魚豬肉手工香腸": "/photos/dishes/squid-ink-sausage.webp",
+  "老饕必點松阪豬": "/photos/dishes/pork-jowl.webp",
+  "金雞三寶｜招牌雞松阪、鹽味醬醃雞腿、雞手羽先": "/photos/dishes/chicken-trio.webp",
+  "日本干貝": "/photos/dishes/japanese-scallops.webp",
+  "白飯": "/photos/dishes/white-rice.jpg",
+  "功夫起司炒泡麵": "/photos/dishes/cheese-fried-noodles.webp",
+  "柚子胡椒海鮮鍋巴飯": "/photos/dishes/yuzu-seafood-crispy-rice.webp",
+  "月見松葉蟹膏飯": "/photos/dishes/snow-crab-rice.jpg",
+  "招牌毛豆": "/photos/dishes/edamame.jpg",
+  "包肉生菜": "/photos/dishes/lettuce.jpg",
+  "山藥": "/photos/dishes/japanese-yam.jpg",
+  "北海道乳源手工冰淇淋": "/photos/dishes/hokkaido-ice-cream.webp",
+  "法式焦糖烤布蕾": "/photos/dishes/creme-brulee.webp"
+};

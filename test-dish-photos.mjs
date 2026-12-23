@@ -33,6 +33,7 @@ let html=await (await request('/')).text();
 assert.match(html,/data-dish-name="白飯"[^>]*>白飯<\/a>/);
 assert.match(html,/dish-preview-v2\.js/);
 assert.match(html,/dish-preview-v2\.css/);
+assert.match((await request('/')).headers.get('Content-Security-Policy'),/style-src 'self'/);
 const media=html.match(/data-dish-photo="(\/media\/[^"]+)" data-dish-name="白飯"/)[1];assert.equal((await request(media)).status,200);
 assert.equal((await request('/dish-photo',form('日本 A5 和牛沙朗',0),cookie)).status,409);
 assert.equal((await request('/dish-photo',form('日本 A5 和牛沙朗',1),cookie)).status,303);
